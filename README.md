@@ -1,129 +1,80 @@
 # InternalDisplayOff
 
-A lightweight macOS menubar app that **disables/enables your MacBook's internal display** — giving you clamshell-mode benefits while keeping your keyboard, trackpad, and speakers fully functional.
-
-> Vibe coded with [Claude Code](https://claude.ai/code)
+A macOS menu bar utility that disables and re-enables a MacBook's built-in display while external monitors are attached, keeping the built-in keyboard, Touch ID, trackpad, and speakers active without closing the lid.
 
 <p align="center">
-  <img src="./Screenshot/menubar.png" alt="InternalDisplayOff menubar popover" width="420" />
+  <img src="./Screenshot/menubar-light.png" alt="InternalDisplayOff in Light Mode" width="360" />
+  &nbsp;&nbsp;
+  <img src="./Screenshot/menubar-dark.png" alt="InternalDisplayOff in Dark Mode" width="360" />
 </p>
 
-## Why?
+## Capabilities
 
-macOS clamshell mode requires closing the lid, which disables the keyboard and speakers. This app lets you turn off just the built-in screen so you can:
+- **Spatial display map:** Mirrors your real-world display layout with live resolution, refresh rate, and diagonal size on hover. Single-click displays to stage changes, double-click to solo a display, or right-click for direct actions.
+- **One-click built-in toggle:** Primary toggle button inside the popover, `Option + Click` on the menu bar icon for immediate toggling, and `Right-click` for a native menu with display scenes.
+- **Customizable global shortcut:** Defaults to `⌃⌘D` and can be rebound in Settings.
+- **External display brightness:** Inline brightness sliders in the popover plus `F1`/`F2` key rerouting when the built-in display is off. Supports Apple/USB-C monitors via `DisplayServices` and third-party monitors via VESA DDC/CI over Apple Silicon `IOAVService`, with a floating brightness OSD.
+- **Display scenes:** Built-in scenes (*All Displays*, *External Only*, *Focus [size]*, *Built-in Only*) alongside custom saved scenes with inline creation, renaming, and deletion.
+- **Automation:** Optional Launch at Login, Auto Mode (disables the built-in display after a configurable 1s, 2s, or 4s delay when an external monitor connects), and sleep/wake state persistence.
+- **Safety recovery:** Refuses to turn off the last active display, persists disabled external display IDs across crashes, backs up the built-in display ID to `~/.internal_display_backup_id`, and restores all displays automatically on unplug or quit.
 
-- Use only your external monitor(s)
-- Keep using the MacBook keyboard and trackpad
-- Keep using the MacBook speakers
-- Save battery/reduce heat from the unused display
+## Requirements
 
-## Features
+- macOS 14.0 (Sonoma) or later (uses native Liquid Glass views on macOS 26+)
+- Xcode 16+ / Swift 6 toolchain
+- At least one external display connected to turn off the built-in screen
 
-- **Menubar app** — lives in your menubar, no Dock icon
-- **One-click toggle** — click the menubar icon to open the control panel
-- **Global shortcut** — press `⌃⌘D` (Ctrl+Cmd+D) to toggle instantly
-- **Safety first** — automatically re-enables the internal display when the app quits
-- **Smart detection** — won't disable the internal display unless an external display is connected
-- **Display monitoring** — detects when displays are connected/disconnected
-- **Sleep/wake persistence** — internal display stays off after the Mac wakes from sleep
-- **F1/F2 brightness rerouting** — when internal display is off, F1/F2 adjusts external display brightness (no Fn key needed)
-- **Launch at Login** — optional auto-start on login
-- **Toast notifications** — unobtrusive HUD messages on display state changes (togglable)
-
-## How It Works
-
-Uses private CoreGraphics APIs (`CGSConfigureDisplayEnabled`) to programmatically disable/enable the built-in display at the system level. This is the same mechanism used by professional display management tools.
-
-## Build
+## Build & Test
 
 ```bash
-# Build the app
-chmod +x build.sh
+# Run unit tests
+swift test
+
+# Build app bundle (pass --test to run tests first)
 ./build.sh
 
-# Run it
+# Launch
 open build/InternalDisplayOff.app
 
-# Or install to Applications
+# Install to Applications
 cp -r build/InternalDisplayOff.app /Applications/
 ```
 
-**Requirements:**
-- macOS 13.0 (Ventura) or later
-- Xcode Command Line Tools (`xcode-select --install`)
-- An external display connected (for the toggle to work)
+You can also open `InternalDisplayOff.xcodeproj` in Xcode and build the `InternalDisplayOff` scheme directly.
 
 ## Permissions
 
-Grant the following permissions on first launch:
+| Permission | Used For |
+| --- | --- |
+| **Accessibility** | Rerouting `F1`/`F2` brightness keys via `CGEventTap` when the built-in display is off |
 
-| Permission | Required for |
-|---|---|
-| **Accessibility** | Global shortcut `⌃⌘D` · F1/F2 brightness rerouting |
+Settings shows the live Accessibility status with a link to **System Settings -> Privacy & Security -> Accessibility**. Once granted, key monitoring activates without restarting the app.
 
-1. Open **System Settings** → **Privacy & Security** → **Accessibility**
-2. Add `InternalDisplayOff` and enable the toggle
+To keep Accessibility permissions intact across local rebuilds, create a self-signed code signing certificate named `InternalDisplayOff Dev` in Keychain Access, or pass `SIGN_IDENTITY="Your Certificate" ./build.sh`.
 
-> **Note:** The app uses a local self-signed certificate so permissions persist across rebuilds. If you build from source on a new machine, create a **"InternalDisplayOff Dev"** Code Signing certificate in Keychain Access first (see `build.sh` for instructions).
+## Controls
 
-## Keyboard Shortcuts
-
-| Shortcut | Action |
-|----------|--------|
-| `⌃⌘D` | Toggle internal display on/off |
-| `F1` | Decrease external display brightness (when internal is off + Reroute enabled) |
-| `F2` | Increase external display brightness (when internal is off + Reroute enabled) |
-
-## Safety
-
-- The app **will not** disable the internal display if no external display is detected
-- The app **automatically re-enables** the internal display when it quits
-- If something goes wrong, simply quit the app from the menubar
+| Input | Action |
+| --- | --- |
+| `⌃⌘D` (customizable) | Toggle built-in display on/off |
+| Left-click menu bar icon | Open control panel |
+| `⌥` + Left-click menu bar icon | Toggle built-in display immediately |
+| Right-click menu bar icon | Open quick-actions and Scenes menu |
+| Click display in map | Stage enable/disable change |
+| Double-click display in map | Solo display immediately |
+| `F1` / `F2` | Adjust external display brightness (when built-in is off and rerouting is enabled) |
 
 ## Technical Notes
 
-- Uses `CGSConfigureDisplayEnabled` (private API) — not App Store compatible, but works great for personal use
-- The internal display ID is cached on launch and backed up to `~/.internal_display_backup_id` so it can be restored even after being disabled or across reboots
-- Uses `CGGetOnlineDisplayList` to detect displays (includes disabled ones)
-- To update the displayed version, edit `CFBundleShortVersionString` in `Resources/Info.plist`
+- Display toggling uses SkyLight's `SLSConfigureDisplayEnabled` (falling back to `CGSConfigureDisplayEnabled`) inside CoreGraphics display configuration transactions. Because these are private APIs, the app is not Mac App Store compatible.
+- The safety monitor only runs while the built-in display is turned off, and the popover tears down its SwiftUI hosting controller on close to keep idle CPU usage near zero.
+- Project layout:
+  - `Sources/App/`: application entry point, status bar icon, quick menu, popover lifecycle
+  - `Sources/Models/`: display state, spatial layout calculation, hotkey bindings, preferences
+  - `Sources/Services/`: display bridge and manager, scene manager, launch item service, DDC/DisplayServices brightness controller, Carbon/CGEventTap hotkey manager
+  - `Sources/UI/`: popover views, spatial map, brightness sliders, scene bar, settings, floating HUD
+  - `Tests/InternalDisplayOffTests/`: Swift Testing unit suite covering state transitions, origin shifts, spatial layout, scenes, DDC/CI framing, and media key parsing
 
-## Changelog
+## Credits
 
-### v1.02
-- **Sleep/wake persistence:** Internal display off state is now saved before sleep and automatically re-applied 2 seconds after wake, so the setting no longer resets after locking the screen or sleeping.
-- **F1/F2 brightness rerouting:** When the internal display is off and "Reroute Brightness Keys" is enabled in settings, F1/F2 (without Fn) adjusts external display brightness via `CGEventTap`. Supports both DisplayServices (Apple/USB-C monitors) and DDC/CI (third-party monitors via IOAVService).
-- **New app icon:** Redesigned icon — dark background with a MacBook silhouette showing a dark (off) screen and a power symbol.
-- **Stable code signing:** Build now signs with a local "InternalDisplayOff Dev" certificate so Accessibility TCC permissions persist across rebuilds. Falls back to ad-hoc if the certificate is not present.
-
-### v1.01.01
-- **CPU fix — popover open:** Removed `.repeatForever` animation from the status dot, which was causing continuous 60fps SwiftUI re-renders of the entire popover view tree while open (~15% CPU → near 0%).
-- **CPU fix — popover closed:** Added `NSPopoverDelegate.popoverDidClose` so the `NSHostingController` is always deallocated after close — including transient click-outside dismissals that previously kept `@ObservedObject` subscriptions alive indefinitely (~9% residual CPU → 0%).
-- **Draft state fix:** Display thumbnails no longer show stale "→ OFF" after re-enabling a display; `draftEnabled` entries are now cleared whenever the actual display state changes.
-
-### v1.01.00
-- **Multi-display control:** All connected displays are now individually controllable — not just the built-in. Each display can be toggled on/off independently.
-- **Spatial map:** The popover shows a live spatial map of your displays, mirroring their real-world arrangement. Tap any display thumbnail to stage a change.
-- **Draft / Apply workflow:** Display changes are staged as a draft before being applied. Tap displays to toggle their intended state, then hit **Apply** to commit or **Reset** to cancel.
-- **Display scenes:** Save any display arrangement as a named scene and restore it with one click. Scenes are persisted across launches.
-- **Built-in scenes:** Automatically generated scenes that adapt to your connected hardware — *All Displays*, *Focus on [size]* (one per external), *Internal Only*, and *Externals Only*.
-- **SkyLight API fallback:** Now resolves `SLSConfigureDisplayEnabled` from the SkyLight private framework first, falling back to `CGSConfigureDisplayEnabled`, improving compatibility across macOS versions.
-- **`DisplayState` model:** Displays are represented with name, physical size (inches), resolution, spatial frame, built-in flag, and enabled state.
-- **`SceneManager`:** New class managing scene persistence via `UserDefaults`, with separate built-in and user scene lists.
-
-### v1.00.02
-- **Bug fixes & thread safety:** Fixed a data race where the fallback timer read display state off the main thread; emergency hardware check now correctly executes on the main thread.
-- **Consistent settings UI:** Toggle switches for Launch at Login and Status Notifications are now always aligned to the right side, matching system conventions.
-- **Popover positioning fix:** Removed hardcoded `contentSize` in favour of `sizingOptions = .preferredContentSize`, fixing the popover rendering at the wrong position on screen.
-- **WindowServer error fix:** Removed `NSApp.activate(ignoringOtherApps:)` call that was causing `FBSWorkspaceScenesClient` / scene invalidation errors in the system log.
-- **Proper cleanup on quit:** Carbon hotkey and display reconfiguration callback are now correctly unregistered on app termination.
-- **Login item sync:** Launch at Login toggle now re-syncs with the real system state each time the popover opens.
-- **Logging:** Replaced `print()` throughout with `OSLog` / `Logger` for filterable, level-aware logging.
-- **Dynamic version string:** Version number now reads from `Info.plist` — update `CFBundleShortVersionString` to change what the popover displays.
-- **Build script:** Explicitly links Carbon, ServiceManagement, and Combine frameworks.
-
-### v1.00.01
-- **Robust Auto-Recovery:** The internal display now automatically and reliably turns back on when all external monitors are disconnected, bypassing macOS WindowServer sleep states and correctly filtering out virtual "ghost" displays.
-- **HUD Toast Notifications:** Added sleek, unobtrusive floating toast messages to notify you when the internal display state changes (can be toggled in settings).
-- **Reactive UI:** The menu bar icon now instantly and accurately reflects the display state using Combine, fixing occasional desync issues.
-- **Hot-plug Stability:** Fixed a bug where rapidly plugging and unplugging external monitors caused duplicate ghost monitors to be counted.
-- **Enhanced Backup System:** The internal display ID is now persistently backed up to both UserDefaults and a local hidden file (`~/.internal_display_backup_id`), ensuring recovery is always possible even across reboots or app crashes.
+Originally based on [RonaldPark89/InternalDisplayOff](https://github.com/RonaldPark89/InternalDisplayOff).

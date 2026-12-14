@@ -7,27 +7,49 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		529916292FB16DA4000C53D8 /* ToastManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 529916282FB16DA4000C53D8 /* ToastManager.swift */; };
 		AA00000000000000000001 /* InternalDisplayOffApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB00000000000000000001 /* InternalDisplayOffApp.swift */; };
 		AA00000000000000000002 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB00000000000000000002 /* AppDelegate.swift */; };
-		AA00000000000000000003 /* DisplayManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB00000000000000000003 /* DisplayManager.swift */; };
-		AA00000000000000000004 /* PopoverView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB00000000000000000004 /* PopoverView.swift */; };
-		AA00000000000000000008 /* LaunchManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB00000000000000000008 /* LaunchManager.swift */; };
-		AA0000000000000000000A /* SceneManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB0000000000000000000A /* SceneManager.swift */; };
-		AA00000000000000000009 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = AB00000000000000000009 /* Assets.xcassets */; };
+		AA00000000000000000003 /* AppPreferences.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB00000000000000000003 /* AppPreferences.swift */; };
+		AA00000000000000000004 /* DisplayState.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB00000000000000000004 /* DisplayState.swift */; };
+		AA00000000000000000005 /* HotkeyBinding.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB00000000000000000005 /* HotkeyBinding.swift */; };
+		AA00000000000000000006 /* DisplaySystemBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB00000000000000000006 /* DisplaySystemBridge.swift */; };
+		AA00000000000000000007 /* DisplayManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB00000000000000000007 /* DisplayManager.swift */; };
+		AA00000000000000000008 /* SceneManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB00000000000000000008 /* SceneManager.swift */; };
+		AA00000000000000000009 /* LaunchManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB00000000000000000009 /* LaunchManager.swift */; };
+		AA0000000000000000000A /* BrightnessController.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB0000000000000000000A /* BrightnessController.swift */; };
+		AA0000000000000000000B /* HotkeyManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB0000000000000000000B /* HotkeyManager.swift */; };
+		AA0000000000000000000C /* GlassModifiers.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB0000000000000000000C /* GlassModifiers.swift */; };
+		AA0000000000000000000D /* SpatialDisplayMapView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB0000000000000000000D /* SpatialDisplayMapView.swift */; };
+		AA0000000000000000000E /* BrightnessControlSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB0000000000000000000E /* BrightnessControlSection.swift */; };
+		AA0000000000000000000F /* SceneBarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB0000000000000000000F /* SceneBarView.swift */; };
+		AA00000000000000000010 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB00000000000000000010 /* SettingsView.swift */; };
+		AA00000000000000000011 /* PopoverView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB00000000000000000011 /* PopoverView.swift */; };
+		AA00000000000000000012 /* ToastManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB00000000000000000012 /* ToastManager.swift */; };
+		AA00000000000000000013 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = AB00000000000000000015 /* Assets.xcassets */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-		529916282FB16DA4000C53D8 /* ToastManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToastManager.swift; sourceTree = "<group>"; };
 		AB00000000000000000001 /* InternalDisplayOffApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InternalDisplayOffApp.swift; sourceTree = "<group>"; };
 		AB00000000000000000002 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
-		AB00000000000000000003 /* DisplayManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DisplayManager.swift; sourceTree = "<group>"; };
-		AB00000000000000000004 /* PopoverView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PopoverView.swift; sourceTree = "<group>"; };
-		AB00000000000000000005 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
-		AB00000000000000000006 /* InternalDisplayOff.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = InternalDisplayOff.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		AB00000000000000000008 /* LaunchManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LaunchManager.swift; sourceTree = "<group>"; };
-		AB00000000000000000009 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
-		AB0000000000000000000A /* SceneManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneManager.swift; sourceTree = "<group>"; };
+		AB00000000000000000003 /* AppPreferences.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppPreferences.swift; sourceTree = "<group>"; };
+		AB00000000000000000004 /* DisplayState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DisplayState.swift; sourceTree = "<group>"; };
+		AB00000000000000000005 /* HotkeyBinding.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HotkeyBinding.swift; sourceTree = "<group>"; };
+		AB00000000000000000006 /* DisplaySystemBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DisplaySystemBridge.swift; sourceTree = "<group>"; };
+		AB00000000000000000007 /* DisplayManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DisplayManager.swift; sourceTree = "<group>"; };
+		AB00000000000000000008 /* SceneManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneManager.swift; sourceTree = "<group>"; };
+		AB00000000000000000009 /* LaunchManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LaunchManager.swift; sourceTree = "<group>"; };
+		AB0000000000000000000A /* BrightnessController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrightnessController.swift; sourceTree = "<group>"; };
+		AB0000000000000000000B /* HotkeyManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HotkeyManager.swift; sourceTree = "<group>"; };
+		AB0000000000000000000C /* GlassModifiers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlassModifiers.swift; sourceTree = "<group>"; };
+		AB0000000000000000000D /* SpatialDisplayMapView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpatialDisplayMapView.swift; sourceTree = "<group>"; };
+		AB0000000000000000000E /* BrightnessControlSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrightnessControlSection.swift; sourceTree = "<group>"; };
+		AB0000000000000000000F /* SceneBarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneBarView.swift; sourceTree = "<group>"; };
+		AB00000000000000000010 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		AB00000000000000000011 /* PopoverView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PopoverView.swift; sourceTree = "<group>"; };
+		AB00000000000000000012 /* ToastManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToastManager.swift; sourceTree = "<group>"; };
+		AB00000000000000000013 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		AB00000000000000000014 /* InternalDisplayOff.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = InternalDisplayOff.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		AB00000000000000000015 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -53,22 +75,65 @@
 		AC00000000000000000002 /* Sources */ = {
 			isa = PBXGroup;
 			children = (
-				529916282FB16DA4000C53D8 /* ToastManager.swift */,
-				AB00000000000000000001 /* InternalDisplayOffApp.swift */,
-				AB00000000000000000002 /* AppDelegate.swift */,
-				AB00000000000000000003 /* DisplayManager.swift */,
-				AB00000000000000000004 /* PopoverView.swift */,
-				AB00000000000000000008 /* LaunchManager.swift */,
-				AB0000000000000000000A /* SceneManager.swift */,
+				AC00000000000000000005 /* App */,
+				AC00000000000000000006 /* Models */,
+				AC00000000000000000007 /* Services */,
+				AC00000000000000000008 /* UI */,
 			);
 			path = Sources;
+			sourceTree = "<group>";
+		};
+		AC00000000000000000005 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				AB00000000000000000001 /* InternalDisplayOffApp.swift */,
+				AB00000000000000000002 /* AppDelegate.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		AC00000000000000000006 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				AB00000000000000000003 /* AppPreferences.swift */,
+				AB00000000000000000004 /* DisplayState.swift */,
+				AB00000000000000000005 /* HotkeyBinding.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		AC00000000000000000007 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				AB00000000000000000006 /* DisplaySystemBridge.swift */,
+				AB00000000000000000007 /* DisplayManager.swift */,
+				AB00000000000000000008 /* SceneManager.swift */,
+				AB00000000000000000009 /* LaunchManager.swift */,
+				AB0000000000000000000A /* BrightnessController.swift */,
+				AB0000000000000000000B /* HotkeyManager.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		AC00000000000000000008 /* UI */ = {
+			isa = PBXGroup;
+			children = (
+				AB0000000000000000000C /* GlassModifiers.swift */,
+				AB0000000000000000000D /* SpatialDisplayMapView.swift */,
+				AB0000000000000000000E /* BrightnessControlSection.swift */,
+				AB0000000000000000000F /* SceneBarView.swift */,
+				AB00000000000000000010 /* SettingsView.swift */,
+				AB00000000000000000011 /* PopoverView.swift */,
+				AB00000000000000000012 /* ToastManager.swift */,
+			);
+			path = UI;
 			sourceTree = "<group>";
 		};
 		AC00000000000000000003 /* Resources */ = {
 			isa = PBXGroup;
 			children = (
-				AB00000000000000000005 /* Info.plist */,
-				AB00000000000000000009 /* Assets.xcassets */,
+				AB00000000000000000013 /* Info.plist */,
+				AB00000000000000000015 /* Assets.xcassets */,
 			);
 			path = Resources;
 			sourceTree = "<group>";
@@ -76,7 +141,7 @@
 		AC00000000000000000004 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				AB00000000000000000006 /* InternalDisplayOff.app */,
+				AB00000000000000000014 /* InternalDisplayOff.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -98,7 +163,7 @@
 			);
 			name = InternalDisplayOff;
 			productName = InternalDisplayOff;
-			productReference = AB00000000000000000006 /* InternalDisplayOff.app */;
+			productReference = AB00000000000000000014 /* InternalDisplayOff.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -108,11 +173,11 @@
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = 1;
-				LastSwiftUpdateCheck = 1500;
-				LastUpgradeCheck = 1500;
+				LastSwiftUpdateCheck = 2600;
+				LastUpgradeCheck = 2600;
 			};
 			buildConfigurationList = AF00000000000000000002 /* Build configuration list for PBXProject "InternalDisplayOff" */;
-			compatibilityVersion = "Xcode 14.0";
+			compatibilityVersion = "Xcode 15.0";
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
@@ -134,7 +199,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				AA00000000000000000009 /* Assets.xcassets in Resources */,
+				AA00000000000000000013 /* Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -147,11 +212,22 @@
 			files = (
 				AA00000000000000000001 /* InternalDisplayOffApp.swift in Sources */,
 				AA00000000000000000002 /* AppDelegate.swift in Sources */,
-				AA00000000000000000003 /* DisplayManager.swift in Sources */,
-				529916292FB16DA4000C53D8 /* ToastManager.swift in Sources */,
-				AA00000000000000000004 /* PopoverView.swift in Sources */,
-				AA00000000000000000008 /* LaunchManager.swift in Sources */,
-				AA0000000000000000000A /* SceneManager.swift in Sources */,
+				AA00000000000000000003 /* AppPreferences.swift in Sources */,
+				AA00000000000000000004 /* DisplayState.swift in Sources */,
+				AA00000000000000000005 /* HotkeyBinding.swift in Sources */,
+				AA00000000000000000006 /* DisplaySystemBridge.swift in Sources */,
+				AA00000000000000000007 /* DisplayManager.swift in Sources */,
+				AA00000000000000000008 /* SceneManager.swift in Sources */,
+				AA00000000000000000009 /* LaunchManager.swift in Sources */,
+				AA0000000000000000000A /* BrightnessController.swift in Sources */,
+				AA0000000000000000000B /* HotkeyManager.swift in Sources */,
+				AA0000000000000000000C /* GlassModifiers.swift in Sources */,
+				AA0000000000000000000D /* SpatialDisplayMapView.swift in Sources */,
+				AA0000000000000000000E /* BrightnessControlSection.swift in Sources */,
+				AA0000000000000000000F /* SceneBarView.swift in Sources */,
+				AA00000000000000000010 /* SettingsView.swift in Sources */,
+				AA00000000000000000011 /* PopoverView.swift in Sources */,
+				AA00000000000000000012 /* ToastManager.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -178,13 +254,14 @@
 				);
 				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
-				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				ONLY_ACTIVE_ARCH = YES;
 				SDKROOT = macosx;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
-				SWIFT_VERSION = 5.0;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
 			};
 			name = Debug;
 		};
@@ -202,12 +279,13 @@
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
-				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				SDKROOT = macosx;
 				SWIFT_COMPILATION_MODE = wholemodule;
 				SWIFT_OPTIMIZATION_LEVEL = "-O";
-				SWIFT_VERSION = 5.0;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
 			};
 			name = Release;
 		};
@@ -225,11 +303,12 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.ronald.InternalDisplayOff;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_VERSION = 5.0;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
 			};
 			name = Debug;
 		};
@@ -247,11 +326,12 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.ronald.InternalDisplayOff;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_VERSION = 5.0;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
 			};
 			name = Release;
 		};

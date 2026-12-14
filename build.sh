@@ -1,36 +1,58 @@
 #!/bin/bash
-set -e
+set -euo pipefail
 
 APP_NAME="InternalDisplayOff"
 BUILD_DIR="build"
 APP_BUNDLE="$BUILD_DIR/$APP_NAME.app"
+MIN_MACOS="14.0"
 
-echo "🔨 Building $APP_NAME..."
+RUN_TESTS=false
+for arg in "$@"; do
+    case "$arg" in
+        --test) RUN_TESTS=true ;;
+        *) echo "error: unknown option '$arg'" >&2; exit 1 ;;
+    esac
+done
 
-# Clean previous build
+if [ "$RUN_TESTS" = true ]; then
+    echo "Running unit tests..."
+    swift test
+fi
+
+ARCH=$(uname -m)
+if [ "$ARCH" = "arm64" ]; then
+    TARGET="arm64-apple-macosx${MIN_MACOS}"
+else
+    TARGET="x86_64-apple-macosx${MIN_MACOS}"
+fi
+
+echo "Building $APP_NAME ($TARGET)..."
+
 rm -rf "$BUILD_DIR"
+mkdir -p "$APP_BUNDLE/Contents/MacOS" "$APP_BUNDLE/Contents/Resources"
 
-# Create app bundle structure
-mkdir -p "$APP_BUNDLE/Contents/MacOS"
-mkdir -p "$APP_BUNDLE/Contents/Resources"
-
-# Copy Info.plist and app icon
 cp Resources/Info.plist "$APP_BUNDLE/Contents/"
 cp Resources/AppIcon.icns "$APP_BUNDLE/Contents/Resources/"
 
-# Detect architecture
-ARCH=$(uname -m)
-if [ "$ARCH" = "arm64" ]; then
-    TARGET="arm64-apple-macosx13.0"
-else
-    TARGET="x86_64-apple-macosx13.0"
+if command -v xcrun >/dev/null 2>&1 && xcrun --find actool >/dev/null 2>&1; then
+    xcrun actool Resources/Assets.xcassets \
+        --compile "$APP_BUNDLE/Contents/Resources" \
+        --platform macosx \
+        --minimum-deployment-target "$MIN_MACOS" \
+        --app-icon AppIcon \
+        --output-partial-info-plist "$BUILD_DIR/assetcatalog_generated_info.plist" \
+        >/dev/null 2>&1 || true
+    rm -f "$BUILD_DIR/assetcatalog_generated_info.plist"
 fi
 
-echo "📐 Target architecture: $TARGET"
+SWIFT_SOURCES=()
+while IFS= read -r file; do
+    SWIFT_SOURCES+=("$file")
+done < <(find Sources -name '*.swift' | sort)
 
-# Compile all Swift files
-echo "⚙️  Compiling Swift sources..."
+echo "Compiling ${#SWIFT_SOURCES[@]} Swift source files..."
 swiftc \
+    -swift-version 6 \
     -o "$APP_BUNDLE/Contents/MacOS/$APP_NAME" \
     -target "$TARGET" \
     -framework Cocoa \
@@ -38,47 +60,21 @@ swiftc \
     -framework SwiftUI \
     -framework Carbon \
     -framework ServiceManagement \
-    -framework Combine \
     -framework IOKit \
     -O \
+    -whole-module-optimization \
     -parse-as-library \
-    Sources/BrightnessController.swift \
-    Sources/DisplayManager.swift \
-    Sources/SceneManager.swift \
-    Sources/LaunchManager.swift \
-    Sources/ToastManager.swift \
-    Sources/PopoverView.swift \
-    Sources/AppDelegate.swift \
-    Sources/InternalDisplayOffApp.swift
+    "${SWIFT_SOURCES[@]}"
 
-# Sign with a stable local certificate so Accessibility TCC entries persist across rebuilds.
-# Without a stable cert, macOS treats each build as a new app and revokes permissions.
-#
-# One-time setup (run once per machine):
-#   1. Open Keychain Access
-#   2. Keychain Access menu → Certificate Assistant → Create a Certificate...
-#   3. Name: "InternalDisplayOff Dev", Identity Type: Self Signed Root,
-#      Certificate Type: Code Signing → Create
-#   Then re-run build.sh — it will use the cert automatically.
-CERT="InternalDisplayOff Dev"
-if security find-identity -v -p codesigning | grep -q "$CERT"; then
+# Sign with a stable local certificate so macOS Accessibility permissions persist across rebuilds.
+# Override via SIGN_IDENTITY or create a local "InternalDisplayOff Dev" code signing cert in Keychain Access.
+CERT="${SIGN_IDENTITY:-InternalDisplayOff Dev}"
+if security find-identity -v -p codesigning 2>/dev/null | grep -q "$CERT"; then
+    echo "Signing with identity: $CERT"
     codesign --force --deep --sign "$CERT" "$APP_BUNDLE"
 else
-    echo "⚠️  Certificate 'InternalDisplayOff Dev' not found — using ad-hoc signing."
-    echo "   Accessibility permission will need to be re-granted after each build."
-    echo "   See build.sh for one-time certificate setup instructions."
+    echo "Note: signing identity '$CERT' not found; using ad-hoc signing."
     codesign --force --deep --sign - "$APP_BUNDLE"
 fi
 
-echo "✅ Build successful!"
-echo "📦 App bundle: $APP_BUNDLE"
-echo ""
-echo "To run:"
-echo "  open $APP_BUNDLE"
-echo ""
-echo "To install (copy to Applications):"
-echo "  cp -r $APP_BUNDLE /Applications/"
-echo ""
-echo "⚠️  Note: You may need to grant Accessibility permissions"
-echo "   in System Settings → Privacy & Security → Accessibility"
-echo "   for the global keyboard shortcut (⌃⌘D) to work."
+echo "Built $APP_BUNDLE"
